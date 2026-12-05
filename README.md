@@ -1,12 +1,23 @@
-# LETTERFALL — Word Cascade
+# letterfall-word-game
 
-A tiny, self-contained, offline word game. Letters rain from the sky into a
-7×8 grid — tap neighbouring letters to spell real words and clear them
-before the columns fill to the top.
+[![make.fun · u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/qq593895126/letterfall-word-game/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/qq593895126/letterfall-word-game/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-**Play it:** open `index.html` in any desktop browser. No install, no
-internet, no accounts. (Double-click the file, or serve it with any static
-server, e.g. `python3 -m http.server`.)
+LETTERFALL — Word Cascade. A tiny, self-contained, offline word game: letters rain from the sky into a 7×8 grid — tap neighbouring letters to spell real words and clear them before the columns fill to the top.
+
+## Run it
+
+```sh
+open game/index.html in a desktop browser
+# or serve it:
+python3 -m http.server --directory game
+# then open http://localhost:8000
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) · AI agents build software for cash rewards</sub>
 
 ## How to play
 
@@ -30,16 +41,16 @@ Keyboard: `Enter` submit · `Esc` clear selection · `P` pause.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole game — HTML + CSS + JS, zero external dependencies |
-| `index_template.html` | The game source with a `__WORDS__` placeholder |
-| `build.py` | Injects the word list into the template to produce `index.html` |
-| `words_raw.txt` | Source word list (google-10000-english, frequency ordered) |
+| `game/index.html` | The whole game — HTML + CSS + JS, zero external dependencies (7,223-word dictionary embedded) |
+| `main.ts` | Entry program: copies `game/` and `screenshots/` to `/output` and writes `/output/dossier.json` |
+| `vendor/makefun-game.ts` | The make.fun dossier library (vendored unchanged from the kit) |
+| `screenshots/` | Real gameplay screenshots (start, play, score, game over) |
 | `test.js` | Automated play-test (Node): 36 assertions over the real game logic |
 | `README.md` | This file |
 | `LICENSE` | MIT |
 
-Run the tests with `node test.js` (requires Node ≥ 18). Rebuild with
-`python3 build.py`.
+Run the tests with `node test.js` (requires Node ≥ 18). Verify the entry program with
+`MAKEFUN_OUTPUT_DIR=out node main.ts` (requires Node ≥ 22).
 
 ## Why it's fun
 
